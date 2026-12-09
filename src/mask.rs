@@ -85,6 +85,13 @@ impl RoaringMask {
 #[pymethods]
 impl RoaringMask {
     #[staticmethod]
+    #[pyo3(name = "from_compressed")]
+    /// Load a mask from an xz-compressed file, e.g. `assets/osm_mask.tbmap.xz`.
+    pub fn py_from_compressed(path: std::path::PathBuf) -> io::Result<Self> {
+        Self::from_compressed(path)
+    }
+
+    #[staticmethod]
     /// Make a new mask.
     pub fn new(provider: LandmaskProvider) -> io::Result<Self> {
         use crate::GsshgData;

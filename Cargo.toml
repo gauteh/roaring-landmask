@@ -17,6 +17,10 @@ crate-type = ["rlib", "cdylib"]
 name = "make_bitmap"
 path = "src/devel/make_bitmap.rs"
 
+[[bin]]
+name = "rasterize_osm"
+path = "src/devel/rasterize_osm.rs"
+
 [dependencies]
 geo = { version = "0.33" }
 geozero = { version = "0.15", features = ["with-geo", "with-wkb"] }
